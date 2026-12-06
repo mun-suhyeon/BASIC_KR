@@ -319,7 +319,10 @@ function fit(){const m=isM();document.body.classList.toggle('m',m);const nh=m?Ma
   const bk=document.getElementById('books');if(bk){bk.style.height=(H-150)+'px';document.getElementById('books-in').style.height=H+'px';}
   document.querySelectorAll('.shelf').forEach(e=>{e.style.height=(FL-272)+'px';});
   if(ch&&view==='main'){try{startMain();}catch(e){}}
-  if(!m){const mb=document.getElementById('mob');if(mb&&mb.classList.contains('on')){mb.classList.remove('on');mb.innerHTML='';try{mview=null;updateNav();}catch(e){}}}}
+  try{const mb=document.getElementById('mob');
+    if(!m&&mb&&mb.classList.contains('on')){const mv=mview;mb.classList.remove('on');mb.innerHTML='';mview=null;if(mv==='detail')openBook(cur);else if(mv==='list')show('list');else updateNav();}
+    else if(m&&!mview&&view==='detail')mDetail(cur);
+    else if(m&&!mview&&view==='list')mList();}catch(e){}}
 addEventListener('resize',fit);
 function show(v){view=v;try{updateNav();}catch(e){}document.body.classList.toggle('vmain',v==='main');for(const el of document.querySelectorAll('.view')){el.classList.remove('on','in')}
   const el=$('#'+v);el.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
