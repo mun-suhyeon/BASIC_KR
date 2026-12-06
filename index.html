@@ -143,7 +143,7 @@ body.noline #d-rel{top:804px}
 #d-idx{right:48px;top:1040px}
 body.m #navbar{display:none}
 #cms-open{display:none!important}
-body.vmain #navbar{background:none}
+
 #mnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:2.5vw;justify-content:flex-end;background:#fff;padding:8px 2.5vw calc(8px + env(safe-area-inset-bottom))}
 body.m #mob{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 body.m #mnav{display:flex}
@@ -399,7 +399,9 @@ async function startMain(){stopMain();if(!hasMatter)return;const my=++runId;
   const {items,frames,end}=sim,last=frames[frames.length-1];
   // 연대 숫자는 그 칸에 쌓인 책 더미의 세로 가운데에 띄운다 (책이 없으면 칸 가운데)
   {const tops=[1e9,1e9,1e9,1e9,1e9,1e9];items.forEach((it,k)=>{tops[it.shelf]=Math.min(tops[it.shelf],last[k*3+1]-it.h/2);});
-   document.querySelectorAll('.shelf').forEach((el,i)=>{const y=el.querySelector('.year');if(!y)return;const c=tops[i]<1e8?(tops[i]+FL)/2:(272+FL)/2;
+   const tv=tops.filter(t=>t<1e8);let c=(272+FL)/2;
+   if(tv.length){c=tv.reduce((s,t)=>s+(t+FL)/2,0)/tv.length;c=Math.min(FL-40,Math.max(c,Math.max(...tv)+34));}
+   document.querySelectorAll('.shelf').forEach((el,i)=>{const y=el.querySelector('.year');if(!y)return;
      y.style.top=Math.max(20,Math.min(FL-272-46,c-272-13))+'px';});}
   items.forEach(it=>{it.el=bookEl(it);booksEl.appendChild(it.el);});
   const tStart=performance.now()+150;
