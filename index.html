@@ -97,6 +97,7 @@ html,body{height:100%;background:#F5F5F5;overflow:hidden;color:var(--ink);
 #lettering{transform-origin:0 48px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 body.sub #lettering{transform:scaleY(.4464)}
 body.sub #cap{height:160px}
+#d-linetoggle{display:none!important}
 body.noline #d-line{display:none}
 body.noline #d-rel-h{top:720px}
 body.noline #d-rel{top:774px}
@@ -484,7 +485,7 @@ function openBook(i){const list=LIST.length?LIST:(LIST=decadeList(decade));if(!l
 $('#d-back').onclick=()=>openDecade(decade);
 function setLine(on){document.body.classList.toggle('noline',!on);$('#d-linetoggle').textContent=on?'선 없는 버전 보기':'선 있는 버전 보기';try{localStorage.setItem('gb-line',on?'1':'0');}catch(e){}}
 $('#d-linetoggle').onclick=()=>setLine(document.body.classList.contains('noline'));
-(function(){let v='1';try{v=localStorage.getItem('gb-line')||'1';}catch(e){}setLine(v!=='0');})();
+setLine(true);
 
 
 /* ============ 모바일(세로 화면): 목록·상세는 실제 픽셀로 따로 그린다 ============ */
